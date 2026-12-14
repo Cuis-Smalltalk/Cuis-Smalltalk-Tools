@@ -1,4 +1,4 @@
-'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:42 am'!
+'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:49 am'!
 'Description This is a variation of Cuis Finder by Nicolas Papagna, that uses a popup morph as user interface.
 
 Finder is a system-wide search tool for Cuis Smalltalk.
@@ -516,21 +516,6 @@ model: anObject
 	model _ anObject
 	! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 24/Sep/2022, 10:09:29 am (UTC)'!
-openInWorld
-	super openInWorld.
-	self morphHeight: 300.
-	self positionInWorld: ((self runningWorld morphWidth / 2)  - (self morphWidth / 2)) @ 200.
-	self comeToFront.
-
-	"Disable focusFollowsMouse while the finder is open."
-	focusFollowsMouse _ Preferences focusFollowsMouse.
-	focusFollowsMouse ifTrue: [Preferences at: #focusFollowsMouse put: false].
-	"Set keyboard focus"
-	self world ifNotNil: [ :w |
-		w activeHand newKeyboardFocus: self submorphToFocusKeyboard ].
-	FinderMorph current: self.! !
-
 !FinderMorph methodsFor: 'submorphs-add/remove' stamp: 'JEC 10/Jan/2026, 11:05:21 pm (UTC)'!
 delete
 
@@ -561,6 +546,21 @@ searchFieldLostKeyboardFocus
 	self isKeyboardFocusInside
 		ifTrue: [ self focusSearchField ]
 		ifFalse: [ self delete ]! !
+
+!FinderMorph methodsFor: 'initialization' stamp: 'Ez3 20/Dec/2024, 5:58:21 am (UTC)'!
+openInWorld
+	super openInWorld.
+	self morphHeight: self defaultButtonPaneHeight * 9.
+	self positionInWorld: ((self runningWorld morphWidth / 2)  - (self morphWidth / 2)) @ 200.
+	self comeToFront.
+
+	"Disable focusFollowsMouse while the finder is open."
+	focusFollowsMouse := Preferences at: #focusFollowsMouse.
+	focusFollowsMouse ifTrue: [Preferences at: #focusFollowsMouse put: false].
+	"Set keyboard focus"
+	self world ifNotNil: [ :w |
+		w activeHand newKeyboardFocus: self submorphToFocusKeyboard ].
+	FinderMorph current: self.! !
 
 !FinderMorph class methodsFor: 'class initialization' stamp: 'Ez3 22/Dec/2024, 2:53:12 am (UTC)'!
 initialize
