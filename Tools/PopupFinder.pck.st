@@ -1,4 +1,4 @@
-'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:23 am'!
+'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:42 am'!
 'Description This is a variation of Cuis Finder by Nicolas Papagna, that uses a popup morph as user interface.
 
 Finder is a system-wide search tool for Cuis Smalltalk.
@@ -1042,31 +1042,40 @@ toolNames
 
 	^ tools keysSortedSafely! !
 
-!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/Apr/2020, 1:48:12 am (UTC)'!
+!ToolsCatalog methodsFor: 'tools' stamp: 'HAW 28/Jul/2022, 10:03:52 pm (UTC)'!
 addToolFrom: aMenuItem 
 	
 	tools
 		at: (self labelFor: aMenuItem)
-		put: [ (aMenuItem first at: #object) perform: (aMenuItem first at: #selector) ]! !
+		put: [ (aMenuItem at: #object) perform: (aMenuItem at: #selector) ]! !
 
 !ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/Apr/2020, 1:47:55 am (UTC)'!
 blockForSortingItemsByLabel
 	
 	^ [ :aMenuItem :anotherMenuItem | (self labelFor: aMenuItem) <= (self labelFor: anotherMenuItem) ]! !
 
-!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/Apr/2020, 1:47:24 am (UTC)'!
+!ToolsCatalog methodsFor: 'tools' stamp: 'HAW 28/Jul/2022, 10:02:30 pm (UTC)'!
 labelFor: aMenuItem
 
-	^ aMenuItem first at: #label! !
+	^ aMenuItem at: #label! !
 
-!ToolsCatalog methodsFor: 'tools' stamp: 'MM 16/Jun/2023, 6:41:10 pm (UTC)'!
+!ToolsCatalog methodsFor: 'tools' stamp: 'HAW 29/Apr/2025, 6:26:45 pm (UTC)'!
 menuItemsForOpenGroup
 
-	^ (ImplementorsCatalog new search: #worldMenuOptions)
+	| openMenuOptions worldMenuOptions |
+	
+	worldMenuOptions := (ImplementorsCatalog new search: #worldMenuOptions)
 		collect: [ :implementor |
-				implementor compiledMethod
-					valueWithReceiver: implementor
-					methodClass arguments: {} ]! !
+			implementor compiledMethod
+				valueWithReceiver: implementor methodClass theNonMetaClass 
+				arguments: {} ].
+	openMenuOptions := worldMenuOptions 
+		inject: OrderedCollection new
+		into: [ :result :options | 
+			result addAll: (options select: [ :option | (option at: #submenuOf ifAbsent: [ '' ]) = TheWorldMenu openLabel ]).
+			result ].
+		
+	^openMenuOptions ! !
 
 !ToolsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:12:14 pm (UTC)'!
 keyStrokeCharacter
