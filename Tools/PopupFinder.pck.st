@@ -1,4 +1,4 @@
-'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:12:32 am'!
+'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:23 am'!
 'Description This is a variation of Cuis Finder by Nicolas Papagna, that uses a popup morph as user interface.
 
 Finder is a system-wide search tool for Cuis Smalltalk.
@@ -540,6 +540,28 @@ delete
 	self runningWorld activeHand newKeyboardFocus: self runningWorld.
 	super delete.! !
 
+!FinderMorph methodsFor: 'keyboard focus' stamp: 'HAW 19/Sep/2026, 11:36:51 pm (UTC)'!
+focusSearchField
+
+	self world activeHand newKeyboardFocus: self submorphToFocusKeyboard! !
+
+!FinderMorph methodsFor: 'keyboard focus' stamp: 'HAW 19/Sep/2026, 11:36:51 pm (UTC)'!
+isKeyboardFocusInside
+
+	^self world activeHand keyboardFocus
+		ifNil: [ false ]
+		ifNotNil: [ :focusedMorph | focusedMorph hasOwner: self ]! !
+
+!FinderMorph methodsFor: 'keyboard focus' stamp: 'HAW 19/Sep/2026, 11:36:51 pm (UTC)'!
+searchFieldLostKeyboardFocus
+
+	"A click on one of my buttons or on my results takes the keyboard focus from the search field as
+	much as a click outside me does, and only the last one closes me."
+
+	self isKeyboardFocusInside
+		ifTrue: [ self focusSearchField ]
+		ifFalse: [ self delete ]! !
+
 !FinderMorph class methodsFor: 'class initialization' stamp: 'Ez3 22/Dec/2024, 2:53:12 am (UTC)'!
 initialize
 
@@ -719,19 +741,15 @@ innerMorphClass
 !FinderSearchTextModelMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:48:53 pm (UTC)'!
 mouseLeave: evt! !
 
-!FinderSearchInnerTextMorph methodsFor: 'as yet unclassified' stamp: 'HAW 29/Jun/2026, 2:20:00 pm (UTC)'!
+!FinderSearchInnerTextMorph methodsFor: 'event handling' stamp: 'HAW 19/Sep/2026, 11:38:04 pm (UTC)'!
+finder
+
+	^self firstOwnerSuchThat: [ :anOwner | anOwner class = FinderMorph ]! !
+
+!FinderSearchInnerTextMorph methodsFor: 'event handling' stamp: 'HAW 19/Sep/2026, 11:37:38 pm (UTC)'!
 keyboardFocusChange: aBoolean
-	"Notify change due to green border for keyboard focus.
-	Close the popup finder only when keyboard focus leaves it entirely; moving focus
-	to an inner morph such as a catalog tab button must keep the finder open."
-	| finder hand newFocus |
-	aBoolean ifTrue: [ ^ self ].
-	finder := self firstOwnerSuchThat: [ :m | m class == FinderMorph ].
-	finder ifNil: [ ^ self ].
-	hand := self runningWorld ifNotNil: [ :w | w activeHand ].
-	newFocus := hand ifNotNil: [ :h | h keyboardFocus ].
-	(newFocus notNil and: [ newFocus == finder or: [ newFocus hasOwner: finder ] ])
-		ifFalse: [ finder delete ]! !
+
+	aBoolean ifFalse: [ self finder searchFieldLostKeyboardFocus ]! !
 
 !Catalog methodsFor: 'accessing' stamp: 'NPM 28/Mar/2020, 2:38:49 am (UTC)'!
 name
