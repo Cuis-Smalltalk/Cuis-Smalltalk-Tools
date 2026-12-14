@@ -1,4 +1,4 @@
-'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:49 am'!
+'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:59 am'!
 'Description This is a variation of Cuis Finder by Nicolas Papagna, that uses a popup morph as user interface.
 
 Finder is a system-wide search tool for Cuis Smalltalk.
@@ -333,7 +333,7 @@ buildMorphicWindow
 	self buildResults.
 	self buildLayout.! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'jmv 17/May/2024, 6:06:37 pm (UTC)'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'jmv 19/Jul/2024, 4:02:24 pm (UTC)'!
 buildResults
 
 	results := (FinderResultsListMorph 
@@ -341,11 +341,14 @@ buildResults
 		listGetter: #results
 		indexGetter: #selectedResultIndex
 		indexSetter: #selectedResultIndex:)
-			color: Color veryVeryLightGray ;
+			color: Color veryVeryLightGray;
 			autoDeselect: false;
 			setProperty: #click:localPosition:
 			toValue: [ :aMouseEvent :localEventPosition | self browseResultAt: localEventPosition ];
-			yourself! !
+			yourself.
+	
+	results verticalScrollBar color: Theme current defaultWindowColor.
+	results horizontalScrollBar color: Theme current defaultWindowColor.! !
 
 !FinderMorph methodsFor: 'GUI building' stamp: 'MM 6/Feb/2021, 12:49:39 pm (UTC)'!
 buildSearchBar
@@ -360,10 +363,10 @@ buildSearchBar
 	
 	! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 12:35:28 pm (UTC)'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'PTP 2/Nov/2022, 3:37:35 pm (UTC)'!
 buildToolbar
 	
-	toolbar := LayoutMorph newRow color: Color veryVeryLightGray ; yourself.
+	toolbar := LayoutMorph newRow color: Theme current finderSearchBarToolbarColor; yourself.
 	
 	self buildToolbarButtonsForCatalogs.! !
 
@@ -372,7 +375,7 @@ buildToolbarButtonsForCatalogs
 
 	^ model catalogsDo: [ :catalog | self addToolbarButtonFor: catalog ]! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 12:40:13 pm (UTC)'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'PTP 2/Nov/2022, 3:43:14 pm (UTC)'!
 toolbarButtonFor: aCatalog
 
 	^ (PluggableButtonMorph
@@ -380,7 +383,7 @@ toolbarButtonFor: aCatalog
 		stateGetter: #isSelected
 		action: #value
 		label: aCatalog name)
-		color: Color veryLightGray; 
+		color: Theme current finderSearchBarToolbarButtonColor; 
 		yourself! !
 
 !FinderMorph methodsFor: 'top window' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
@@ -493,10 +496,6 @@ defaultButtonPaneHeight
 
 	^ Theme current buttonPaneHeight! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 10:40:48 pm (UTC)'!
-defaultColor
-	^ Color veryVeryLightGray! !
-
 !FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:39:28 pm (UTC)'!
 handlesKeyboard
 	^ true! !
@@ -546,6 +545,10 @@ searchFieldLostKeyboardFocus
 	self isKeyboardFocusInside
 		ifTrue: [ self focusSearchField ]
 		ifFalse: [ self delete ]! !
+
+!FinderMorph methodsFor: 'initialization' stamp: 'PTP 2/Nov/2022, 2:13:03 pm (UTC)'!
+defaultColor
+	^ Theme current defaultWindowColor ! !
 
 !FinderMorph methodsFor: 'initialization' stamp: 'Ez3 20/Dec/2024, 5:58:21 am (UTC)'!
 openInWorld
@@ -652,11 +655,12 @@ initializeHandlingChangesWith: aChangeHandler handlingKeysPressedWith: aKeyPress
 	self initializeSearchBoxEditor.
 	self registerKeyStrokeHandler.! !
 
-!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'Ez3 28/Jan/2025, 10:51:04 pm (UTC)'!
+!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'HAW 18/Feb/2025, 8:05:13 pm (UTC)'!
 initializeSearchBox
 
 	searchBox := (FinderSearchTextModelMorph withText: '').
 	searchBox askBeforeDiscardingEdits: false.
+	searchBox color: Theme current finderSearchBarSearchBoxColor.
 	
 	self addMorphUseAll: searchBox.! !
 
@@ -1492,4 +1496,52 @@ forEditor: aTextEditor handlingKeyStrokesWith: aKeyStrokeHandler
 		initializeFor: aTextEditor
 		handlingKeyStrokesWith: aKeyStrokeHandler
 		! !
+
+!Theme methodsFor: '*PopupFinder-UI' stamp: 'PTP 2/Nov/2022, 3:51:25 pm (UTC)'!
+finderSearchBarResultsColor
+	"Answer the FinderSearchBarMorph color."
+
+	^ self paneBackgroundFrom: self defaultWindowColor lighter.! !
+
+!Theme methodsFor: '*PopupFinder-UI' stamp: 'PTP 2/Nov/2022, 3:54:26 pm (UTC)'!
+finderSearchBarSearchBoxColor
+	"Answer the FinderSearchBarMorph results color."
+
+	^ self paneBackgroundFrom: self defaultWindowColor lighter lighter.! !
+
+!Theme methodsFor: '*PopupFinder-UI' stamp: 'PTP 2/Nov/2022, 3:43:06 pm (UTC)'!
+finderSearchBarToolbarButtonColor
+	"Answer the FinderSearchBarMorph toolbar button color."
+
+	^ self buttonColorFrom: self defaultWindowColor.! !
+
+!Theme methodsFor: '*PopupFinder-UI' stamp: 'PTP 2/Nov/2022, 3:44:42 pm (UTC)'!
+finderSearchBarToolbarColor
+	"Answer the FinderSearchBarMorph toolbar button color."
+
+	^ self buttonColorFrom: self defaultWindowColor.! !
+
+!BrightColorTheme methodsFor: '*PopupFinder-UI' stamp: 'PTP 2/Nov/2022, 3:51:06 pm (UTC)'!
+finderSearchBarResultsColor
+	"Answer the FinderSearchBarMorph color."
+
+	^ `Color veryVeryLightGray`! !
+
+!BrightColorTheme methodsFor: '*PopupFinder-UI' stamp: 'PTP 2/Nov/2022, 3:54:01 pm (UTC)'!
+finderSearchBarSearchBoxColor
+	"Answer the FinderSearchBarMorph results color."
+
+	^ self textPane.! !
+
+!BrightColorTheme methodsFor: '*PopupFinder-UI' stamp: 'PTP 2/Nov/2022, 3:42:08 pm (UTC)'!
+finderSearchBarToolbarButtonColor
+	"Answer the FinderSearchBarMorph toolbar button color."
+
+	^ `Color veryLightGray`.! !
+
+!BrightColorTheme methodsFor: '*PopupFinder-UI' stamp: 'HAW 22/Dec/2022, 7:55:22 pm (UTC)'!
+finderSearchBarToolbarColor
+	"Answer the FinderSearchBarMorph toolbar button color."
+
+	^ `Color veryVeryLightGray`! !
 FinderMorph initialize!
