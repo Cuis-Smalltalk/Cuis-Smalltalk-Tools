@@ -1,4 +1,4 @@
-'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:13:59 am'!
+'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:14:36 am'!
 'Description This is a variation of Cuis Finder by Nicolas Papagna, that uses a popup morph as user interface.
 
 Finder is a system-wide search tool for Cuis Smalltalk.
@@ -321,10 +321,10 @@ addToolbarButtonFor: catalog
 buildDragBar
 
 	|draggingBar|
-
+	
 	draggingBar := LayoutMorph newRow.
 	draggingBar addMorph: (LabelMorph contents: 'Finder').
-
+	
 	self layoutMorph addMorph: draggingBar proportionalHeight: 0.15! !
 
 !FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
@@ -385,6 +385,16 @@ buildToolbar
 buildToolbarButtonsForCatalogs
 
 	^ model catalogsDo: [ :catalog | self addToolbarButtonFor: catalog ]! !
+
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 11:43:47 am (UTC)'!
+defaultButtonPaneHeight
+	"Answer the user's preferred default height for new button panes."
+
+	^ Theme current buttonPaneHeight! !
+
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 11:38:54 am (UTC)'!
+layoutMorph
+	^ self! !
 
 !FinderMorph methodsFor: 'GUI building' stamp: 'PTP 2/Nov/2022, 3:43:14 pm (UTC)'!
 toolbarButtonFor: aCatalog
@@ -487,45 +497,6 @@ processTab: aKeyboardEvent
 	
 	^ aKeyboardEvent isTab! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 12:30:44 pm (UTC)'!
-browseResultAt: aPosition 
-	
-	model
-		selectedResultIndex: (results rowAtLocation: aPosition).
-	self	browseSelectedResult
-			
-			! !
-
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 12:28:56 pm (UTC)'!
-browseSelectedResult
-	self delete.
-	model browseSelectedResult.! !
-
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:43:47 am (UTC)'!
-defaultButtonPaneHeight
-	"Answer the user's preferred default height for new button panes."
-
-	^ Theme current buttonPaneHeight! !
-
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:39:28 pm (UTC)'!
-handlesKeyboard
-	^ true! !
-
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:38:54 am (UTC)'!
-layoutMorph
-	^ self! !
-
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:42:16 am (UTC)'!
-model
-	
-	^ model! !
-
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:42:06 am (UTC)'!
-model: anObject
-
-	model _ anObject
-	! !
-
 !FinderMorph methodsFor: 'submorphs-add/remove' stamp: 'JEC 10/Jan/2026, 11:05:21 pm (UTC)'!
 delete
 
@@ -576,6 +547,35 @@ openInWorld
 		w activeHand newKeyboardFocus: self submorphToFocusKeyboard ].
 	FinderMorph current: self.! !
 
+!FinderMorph methodsFor: 'browsing' stamp: 'MM 7/Sep/2020, 12:30:44 pm (UTC)'!
+browseResultAt: aPosition 
+	
+	model
+		selectedResultIndex: (results rowAtLocation: aPosition).
+	self	browseSelectedResult
+			
+			! !
+
+!FinderMorph methodsFor: 'browsing' stamp: 'MM 7/Sep/2020, 12:28:56 pm (UTC)'!
+browseSelectedResult
+	self delete.
+	model browseSelectedResult.! !
+
+!FinderMorph methodsFor: 'event handling testing' stamp: 'MM 25/Sep/2020, 2:39:28 pm (UTC)'!
+handlesKeyboard
+	^ true! !
+
+!FinderMorph methodsFor: 'model' stamp: 'MM 7/Sep/2020, 11:42:16 am (UTC)'!
+model
+	
+	^ model! !
+
+!FinderMorph methodsFor: 'model' stamp: 'MM 7/Sep/2020, 11:42:06 am (UTC)'!
+model: anObject
+
+	model _ anObject
+	! !
+
 !FinderMorph class methodsFor: 'class initialization' stamp: 'Ez3 22/Dec/2024, 2:53:12 am (UTC)'!
 initialize
 
@@ -616,7 +616,7 @@ current: anInstance
 deleteCurrent
 	CurrentFinder := nil! !
 
-!FinderMorph class methodsFor: 'as yet unclassified' stamp: 'MM 24/Sep/2022, 10:20:45 am (UTC)'!
+!FinderMorph class methodsFor: 'menu-world' stamp: 'MM 24/Sep/2022, 10:20:45 am (UTC)'!
 worldMenuOptions
 	^ `{{
 			#submenuOf -> TheWorldMenu openLabel.
@@ -735,25 +735,25 @@ onChanged: aChangeHandler onKeyPressed: aKeyPressedHandler notifyingChangesAfter
 			handlingKeysPressedWith: aKeyPressedHandler
 			notifyingChangesAfter: anAmountOfTime! !
 
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:23:26 pm (UTC)'!
+!FinderResultsListMorph methodsFor: 'events' stamp: 'MM 25/Sep/2020, 2:23:26 pm (UTC)'!
 gainFocusFrom: aHand
 ! !
 
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:15:57 pm (UTC)'!
+!FinderResultsListMorph methodsFor: 'events' stamp: 'MM 25/Sep/2020, 2:20:15 pm (UTC)'!
+mouseEnter: event! !
+
+!FinderResultsListMorph methodsFor: 'events' stamp: 'MM 25/Sep/2020, 2:21:34 pm (UTC)'!
+mouseLeave: evt! !
+
+!FinderResultsListMorph methodsFor: 'event handling testing' stamp: 'MM 25/Sep/2020, 2:15:57 pm (UTC)'!
 handlesKeyboard
 	^ false! !
 
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:20:15 pm (UTC)'!
-mouseEnter: event! !
-
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:21:34 pm (UTC)'!
-mouseLeave: evt! !
-
-!FinderSearchTextModelMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:43:52 pm (UTC)'!
+!FinderSearchTextModelMorph methodsFor: 'initialization' stamp: 'MM 25/Sep/2020, 2:43:52 pm (UTC)'!
 innerMorphClass
 	^ FinderSearchInnerTextMorph! !
 
-!FinderSearchTextModelMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:48:53 pm (UTC)'!
+!FinderSearchTextModelMorph methodsFor: 'events' stamp: 'MM 25/Sep/2020, 2:48:53 pm (UTC)'!
 mouseLeave: evt! !
 
 !FinderSearchInnerTextMorph methodsFor: 'event handling' stamp: 'HAW 19/Sep/2026, 11:38:04 pm (UTC)'!
@@ -798,7 +798,7 @@ browse: aResult
 
 	self subclassResponsibility! !
 
-!Catalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:10:54 pm (UTC)'!
+!Catalog methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:10:54 pm (UTC)'!
 keyStrokeCharacter
 	"Keystroke to use in finder to switch to this catalog. If nil, no keystroke is used. Override in subclasses."
 	^ nil! !
@@ -865,7 +865,7 @@ browse: aClassName
 		fullOnClass: class
 		selector: nil! !
 
-!ClassNamesCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:11:15 pm (UTC)'!
+!ClassNamesCatalog methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:11:15 pm (UTC)'!
 keyStrokeCharacter
 	^ $c! !
 
@@ -925,7 +925,7 @@ browse: aSelector
 
 	Smalltalk browseAllImplementorsOf: aSelector! !
 
-!ImplementedSelectorsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:24:02 pm (UTC)'!
+!ImplementedSelectorsCatalog methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:24:02 pm (UTC)'!
 keyStrokeCharacter
 	^ $s! !
 
@@ -954,14 +954,14 @@ browse: aMethodReference
 		onClass: aMethodReference methodClass
 		selector: aMethodReference selector! !
 
-!ImplementorsCatalog methodsFor: 'as yet unclassified' stamp: 'NPM 24/May/2020, 1:49:04 pm (UTC)'!
+!ImplementorsCatalog methodsFor: 'initialization' stamp: 'NPM 24/May/2020, 1:49:04 pm (UTC)'!
 initialize
 
 	super initialize.
 	
 	resultsSorter := ResultsSorter alphabetically, ResultsSorter bySelectorSize ! !
 
-!ImplementorsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:11:37 pm (UTC)'!
+!ImplementorsCatalog methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:11:37 pm (UTC)'!
 keyStrokeCharacter
 	^ $m! !
 
@@ -987,7 +987,7 @@ browse: aSystemCategoryName
 
 	BrowserWindow			open: newBrowser label: newBrowser defaultBrowserTitle! !
 
-!PackagesCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:11:50 pm (UTC)'!
+!PackagesCatalog methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:11:50 pm (UTC)'!
 keyStrokeCharacter
 	^ $p! !
 
@@ -1008,7 +1008,7 @@ browse: aMethodReference
 		onClass: aMethodReference methodClass
 		selector: aMethodReference selector! !
 
-!SendersCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:12:02 pm (UTC)'!
+!SendersCatalog methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:12:02 pm (UTC)'!
 keyStrokeCharacter
 	^ $n! !
 
@@ -1092,7 +1092,7 @@ menuItemsForOpenGroup
 		
 	^openMenuOptions ! !
 
-!ToolsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:12:14 pm (UTC)'!
+!ToolsCatalog methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:12:14 pm (UTC)'!
 keyStrokeCharacter
 	^ $t! !
 
