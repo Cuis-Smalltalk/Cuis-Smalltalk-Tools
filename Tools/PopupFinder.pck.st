@@ -317,6 +317,16 @@ addToolbarButtonFor: catalog
 
 	^ toolbar addMorph: (self toolbarButtonFor: catalog )! !
 
+!FinderMorph methodsFor: 'GUI building' stamp: 'HAW 30/Dec/2024, 10:17:56 pm (UTC)'!
+buildDragBar
+
+	|draggingBar|
+
+	draggingBar := LayoutMorph newRow.
+	draggingBar addMorph: (LabelMorph contents: 'Finder').
+
+	self layoutMorph addMorph: draggingBar proportionalHeight: 0.15! !
+
 !FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 buildLayout
 
@@ -326,8 +336,9 @@ buildLayout
 		addMorph: searchBar fixedHeight: self defaultButtonPaneHeight;
 		addMorphUseAll: results! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 12:39:19 pm (UTC)'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'kdpm 19/May/2024, 11:51:03 am (UTC)'!
 buildMorphicWindow
+	self buildDragBar.
 	self buildToolbar.
 	self buildSearchBar.
 	self buildResults.
