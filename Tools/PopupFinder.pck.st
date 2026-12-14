@@ -1,4 +1,4 @@
-'From Cuis7.9 [latest update: #7983] on 29 June 2026 at 2:20:00 pm'!
+'From Cuis7.9 [latest update: #8441] on 14 December 2026 at 4:12:32 am'!
 'Description This is a variation of Cuis Finder by Nicolas Papagna, that uses a popup morph as user interface.
 
 Finder is a system-wide search tool for Cuis Smalltalk.
@@ -19,8 +19,8 @@ Also, you can use catalog specific shortcuts:
     alt-s : Selectors catalog.
     alt-p : System categories catalog.
     alt-t : Tools catalog.'!
-!provides: 'PopupFinder' 1 70!
-!requires: 'KeyStrokes' 1 65 nil!
+!provides: 'PopupFinder' '1.70.0'!
+!requires: 'KeyStrokes' '1.65.0' '1.*.*'!
 SystemOrganization addCategory: #'PopupFinder-Model'!
 SystemOrganization addCategory: #'PopupFinder-UI'!
 SystemOrganization addCategory: #'PopupFinder-UI-Model'!
@@ -257,7 +257,7 @@ SearchBoxEditor class
 	instanceVariableNames: ''!
 
 
-!FinderSearchBarMorph commentStamp: 'NPM 5/9/2020 13:51:51' prior: 0!
+!FinderSearchBarMorph commentStamp: 'NPM 5/9/2020 13:51:51'!
 I am responsible for capturing the query to be performed.
 
 Performance
@@ -273,15 +273,15 @@ To implement shortcuts, I use SearchBoxEditor (see #initializeSearchBoxEditor an
 
 !
 
-!FinderResultsListMorph commentStamp: '<historical>' prior: 0!
+!FinderResultsListMorph commentStamp: '<historical>'!
 Custom list morph for showing finder results that disables keyboard focus.!
 
-!ToolsCatalog commentStamp: '<historical>' prior: 0!
+!ToolsCatalog commentStamp: '<historical>'!
 I am a catalog that contains all tools available in the World > Open... menu.
 
 To avoid hardcoding them, I look for implementors of #worldMenuForOpenGroup and evaluate them to retrieve each menu item (see #initializeTools).!
 
-!CatalogButton commentStamp: 'NPM 4/2/2020 00:48:04' prior: 0!
+!CatalogButton commentStamp: 'NPM 4/2/2020 00:48:04'!
 I represent a catalog button's model.
 
 The way catatalog buttons work in FinderWindow is similar to radio buttons: only
@@ -293,7 +293,7 @@ I am the selected catalog or not (see #isSelected).
 
 When I am clicked, I set myself as the selected catalog (see #value).!
 
-!SearchBoxEditor commentStamp: '<historical>' prior: 0!
+!SearchBoxEditor commentStamp: '<historical>'!
 My purpose is wrapping instances of TextEditor to override keyboard shortcuts.
 
 If I cannot handle a keyboard event, I forward it to my wrapped text editor.
@@ -312,12 +312,12 @@ its #editor instance variable using reflection (see #installOn:mode: in my class
 Currently, TextEditor's keyboard shortcut mappings are shared among all instances and 
 cannot be modified/overriden for a particular instance (see Editor>>#shortcuts).!
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 9/7/2020 11:38:33'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 addToolbarButtonFor: catalog
 
 	^ toolbar addMorph: (self toolbarButtonFor: catalog )! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 9/7/2020 11:38:33'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 buildLayout
 
 	^ self layoutMorph
@@ -326,14 +326,14 @@ buildLayout
 		addMorph: searchBar fixedHeight: self defaultButtonPaneHeight;
 		addMorphUseAll: results! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 9/7/2020 12:39:19'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 12:39:19 pm (UTC)'!
 buildMorphicWindow
 	self buildToolbar.
 	self buildSearchBar.
 	self buildResults.
 	self buildLayout.! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'jmv 5/17/2024 18:06:37'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'jmv 17/May/2024, 6:06:37 pm (UTC)'!
 buildResults
 
 	results := (FinderResultsListMorph 
@@ -347,7 +347,7 @@ buildResults
 			toValue: [ :aMouseEvent :localEventPosition | self browseResultAt: localEventPosition ];
 			yourself! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 2/6/2021 12:49:39'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 6/Feb/2021, 12:49:39 pm (UTC)'!
 buildSearchBar
 	
 	searchBar := FinderSearchBarMorph
@@ -360,19 +360,19 @@ buildSearchBar
 	
 	! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 9/7/2020 12:35:28'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 12:35:28 pm (UTC)'!
 buildToolbar
 	
 	toolbar := LayoutMorph newRow color: Color veryVeryLightGray ; yourself.
 	
 	self buildToolbarButtonsForCatalogs.! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 9/7/2020 11:38:33'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 buildToolbarButtonsForCatalogs
 
 	^ model catalogsDo: [ :catalog | self addToolbarButtonFor: catalog ]! !
 
-!FinderMorph methodsFor: 'GUI building' stamp: 'MM 9/7/2020 12:40:13'!
+!FinderMorph methodsFor: 'GUI building' stamp: 'MM 7/Sep/2020, 12:40:13 pm (UTC)'!
 toolbarButtonFor: aCatalog
 
 	^ (PluggableButtonMorph
@@ -383,19 +383,19 @@ toolbarButtonFor: aCatalog
 		color: Color veryLightGray; 
 		yourself! !
 
-!FinderMorph methodsFor: 'top window' stamp: 'MM 9/7/2020 11:38:33'!
+!FinderMorph methodsFor: 'top window' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 submorphToFocusKeyboard
 
 	^ searchBar searchField! !
 
-!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 9/7/2020 11:38:33'!
+!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 forwardToResults: aKeyboardEvent
 
 	^ (results arrowKey: aKeyboardEvent)
 		isNil not
 ! !
 
-!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 9/7/2020 11:38:33'!
+!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 processArrowUpOrDown: aKeyboardEvent
 	
 	aKeyboardEvent isArrowUp 
@@ -411,7 +411,7 @@ processArrowUpOrDown: aKeyboardEvent
 	^ false
 	! !
 
-!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 2/6/2021 15:17:27'!
+!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 6/Feb/2021, 3:17:27 pm (UTC)'!
 processCatalogKey: aKeyboardEvent
 
 	(aKeyboardEvent commandAltKeyPressed)
@@ -421,7 +421,7 @@ processCatalogKey: aKeyboardEvent
 					ifTrue: [model changeSelectedCatalog: catalog. ^ true]]].
 	^ false! !
 
-!FinderMorph methodsFor: 'shortcuts' stamp: 'JEC 10/Jan/2026 23:05:49'!
+!FinderMorph methodsFor: 'shortcuts' stamp: 'JEC 10/Jan/2026, 11:05:49 pm (UTC)'!
 processEscKey: aKeyboardEvent
 
 	aKeyboardEvent isEsc
@@ -429,7 +429,7 @@ processEscKey: aKeyboardEvent
 
 	^ aKeyboardEvent isEsc! !
 
-!FinderMorph methodsFor: 'shortcuts' stamp: 'JEC 6/Jan/2026 17:21:19'!
+!FinderMorph methodsFor: 'shortcuts' stamp: 'JEC 6/Jan/2026, 5:21:19 pm (UTC)'!
 processKeyStroke: aKeyboardEvent
 
 	(self processTab: aKeyboardEvent)
@@ -452,7 +452,7 @@ processKeyStroke: aKeyboardEvent
 		
 	^ false! !
 
-!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 9/7/2020 12:28:27'!
+!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 7/Sep/2020, 12:28:27 pm (UTC)'!
 processReturnKey: aKeyboardEvent
 
 	(aKeyboardEvent isReturnKey)
@@ -462,7 +462,7 @@ processReturnKey: aKeyboardEvent
 		
 	^ aKeyboardEvent isReturnKey! !
 
-!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 9/7/2020 11:38:33'!
+!FinderMorph methodsFor: 'shortcuts' stamp: 'MM 7/Sep/2020, 11:38:33 am (UTC)'!
 processTab: aKeyboardEvent 
 	
 	aKeyboardEvent isTab
@@ -473,7 +473,7 @@ processTab: aKeyboardEvent
 	
 	^ aKeyboardEvent isTab! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/7/2020 12:30:44'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 12:30:44 pm (UTC)'!
 browseResultAt: aPosition 
 	
 	model
@@ -482,50 +482,41 @@ browseResultAt: aPosition
 			
 			! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/7/2020 12:28:56'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 12:28:56 pm (UTC)'!
 browseSelectedResult
 	self delete.
 	model browseSelectedResult.! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/7/2020 11:43:47'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:43:47 am (UTC)'!
 defaultButtonPaneHeight
 	"Answer the user's preferred default height for new button panes."
 
 	^ Theme current buttonPaneHeight! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/7/2020 22:40:48'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 10:40:48 pm (UTC)'!
 defaultColor
 	^ Color veryVeryLightGray! !
 
-!FinderMorph methodsFor: 'submorphs-add/remove' stamp: 'JEC 10/Jan/2026 23:05:21'!
-delete
-
-	model close.
-	self class deleteCurrent.
-	focusFollowsMouse ifTrue: [Preferences at: #focusFollowsMouse put: true].
-	self runningWorld activeHand newKeyboardFocus: self runningWorld.
-	super delete.! !
-
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/25/2020 14:39:28'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:39:28 pm (UTC)'!
 handlesKeyboard
 	^ true! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/7/2020 11:38:54'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:38:54 am (UTC)'!
 layoutMorph
 	^ self! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/7/2020 11:42:16'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:42:16 am (UTC)'!
 model
 	
 	^ model! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/7/2020 11:42:06'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 7/Sep/2020, 11:42:06 am (UTC)'!
 model: anObject
 
 	model _ anObject
 	! !
 
-!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/24/2022 10:09:29'!
+!FinderMorph methodsFor: 'as yet unclassified' stamp: 'MM 24/Sep/2022, 10:09:29 am (UTC)'!
 openInWorld
 	super openInWorld.
 	self morphHeight: 300.
@@ -540,19 +531,28 @@ openInWorld
 		w activeHand newKeyboardFocus: self submorphToFocusKeyboard ].
 	FinderMorph current: self.! !
 
-!FinderMorph class methodsFor: 'class initialization' stamp: 'Ez3 12/22/2024 02:53:12'!
+!FinderMorph methodsFor: 'submorphs-add/remove' stamp: 'JEC 10/Jan/2026, 11:05:21 pm (UTC)'!
+delete
+
+	model close.
+	self class deleteCurrent.
+	focusFollowsMouse ifTrue: [Preferences at: #focusFollowsMouse put: true].
+	self runningWorld activeHand newKeyboardFocus: self runningWorld.
+	super delete.! !
+
+!FinderMorph class methodsFor: 'class initialization' stamp: 'Ez3 22/Dec/2024, 2:53:12 am (UTC)'!
 initialize
 
 	self configureAsClassFinder.
 	
 	self inform:  'Finder morph installed. Use shift+enter to open.'! !
 
-!FinderMorph class methodsFor: 'instance creation' stamp: 'MM 2/8/2021 09:54:23'!
+!FinderMorph class methodsFor: 'instance creation' stamp: 'MM 8/Feb/2021, 9:54:23 am (UTC)'!
 open
 	
 	^ self openOn: Finder withDefaultCatalogs! !
 
-!FinderMorph class methodsFor: 'instance creation' stamp: 'MM 2/8/2021 09:56:20'!
+!FinderMorph class methodsFor: 'instance creation' stamp: 'MM 8/Feb/2021, 9:56:20 am (UTC)'!
 openOn: aFinder
 	
 	^ self newColumn 
@@ -560,7 +560,7 @@ openOn: aFinder
 		buildMorphicWindow;
 		openInWorld! !
 
-!FinderMorph class methodsFor: 'class initialization private' stamp: 'Ez3 12/22/2024 02:30:22'!
+!FinderMorph class methodsFor: 'class initialization private' stamp: 'Ez3 22/Dec/2024, 2:30:22 am (UTC)'!
 configureAsClassFinder
 	"self configureAsClassFinder"
 	
@@ -568,19 +568,19 @@ configureAsClassFinder
 
 	! !
 
-!FinderMorph class methodsFor: 'current finder' stamp: 'MM 9/7/2020 12:10:49'!
+!FinderMorph class methodsFor: 'current finder' stamp: 'MM 7/Sep/2020, 12:10:49 pm (UTC)'!
 current
 	^ CurrentFinder! !
 
-!FinderMorph class methodsFor: 'current finder' stamp: 'MM 9/7/2020 12:11:06'!
+!FinderMorph class methodsFor: 'current finder' stamp: 'MM 7/Sep/2020, 12:11:06 pm (UTC)'!
 current: anInstance
 	CurrentFinder _ anInstance! !
 
-!FinderMorph class methodsFor: 'current finder' stamp: 'JEC 10/Jan/2026 23:03:46'!
+!FinderMorph class methodsFor: 'current finder' stamp: 'JEC 10/Jan/2026, 11:03:46 pm (UTC)'!
 deleteCurrent
 	CurrentFinder := nil! !
 
-!FinderMorph class methodsFor: 'as yet unclassified' stamp: 'MM 9/24/2022 10:20:45'!
+!FinderMorph class methodsFor: 'as yet unclassified' stamp: 'MM 24/Sep/2022, 10:20:45 am (UTC)'!
 worldMenuOptions
 	^ `{{
 			#submenuOf -> TheWorldMenu openLabel.
@@ -593,33 +593,33 @@ worldMenuOptions
 			#balloonText 	-> 		'The system finder'.
 		} asDictionary}`! !
 
-!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'HAW 6/30/2020 09:31:20'!
+!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'HAW 30/Jun/2020, 9:31:20 am (UTC)'!
 notifyQueryChanged
 
 	self stopStepping.
 	^ changeHandler value: self query! !
 
-!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'NPM 5/9/2020 13:23:26'!
+!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'NPM 9/May/2020, 1:23:26 pm (UTC)'!
 processKeyStroke
 	
 	dateAndTimeOfLastKeyStroke  := DateAndTime now.
 	
 	self startStepping! !
 
-!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'MM 11/9/2021 14:27:13'!
+!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'MM 9/Nov/2021, 2:27:13 pm (UTC)'!
 registerKeyStrokeHandler
 
 	^ searchBox innerTextMorph
 		setProperty: #'keyStroke:'
 		toValue: [ :event | self processKeyStroke ]! !
 
-!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'HAW 3/Nov/2021 21:28:44'!
+!FinderSearchBarMorph methodsFor: 'key stroke handling' stamp: 'HAW 3/Nov/2021, 9:28:44 pm (UTC)'!
 unregisterKeyStrokeHandler
 
 	searchBox innerTextMorph
 		removeProperty: #'keyStroke:'! !
 
-!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'Ez3 1/28/2025 22:52:36'!
+!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'Ez3 28/Jan/2025, 10:52:36 pm (UTC)'!
 initializeHandlingChangesWith: aChangeHandler handlingKeysPressedWith: aKeyPressedHandler notifyingChangesAfter: anAmountOfTime  
 	
 	changeHandler := aChangeHandler.
@@ -630,7 +630,7 @@ initializeHandlingChangesWith: aChangeHandler handlingKeysPressedWith: aKeyPress
 	self initializeSearchBoxEditor.
 	self registerKeyStrokeHandler.! !
 
-!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'Ez3 1/28/2025 22:51:04'!
+!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'Ez3 28/Jan/2025, 10:51:04 pm (UTC)'!
 initializeSearchBox
 
 	searchBox := (FinderSearchTextModelMorph withText: '').
@@ -638,7 +638,7 @@ initializeSearchBox
 	
 	self addMorphUseAll: searchBox.! !
 
-!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'NPM 5/3/2020 21:02:26'!
+!FinderSearchBarMorph methodsFor: 'initialization' stamp: 'NPM 3/May/2020, 9:02:26 pm (UTC)'!
 initializeSearchBoxEditor
 	
 	^ SearchBoxEditor
@@ -646,29 +646,29 @@ initializeSearchBoxEditor
 		handlingKeyStrokesWith: keyPressedHandler
 		! !
 
-!FinderSearchBarMorph methodsFor: 'accessing' stamp: 'NPM 5/3/2020 20:22:39'!
+!FinderSearchBarMorph methodsFor: 'accessing' stamp: 'NPM 3/May/2020, 8:22:39 pm (UTC)'!
 query
 	
 	^ searchBox text asString! !
 
-!FinderSearchBarMorph methodsFor: 'accessing' stamp: 'MM 11/9/2021 14:28:41'!
+!FinderSearchBarMorph methodsFor: 'accessing' stamp: 'MM 9/Nov/2021, 2:28:41 pm (UTC)'!
 searchField
 	
 	^ searchBox innerTextMorph! !
 
-!FinderSearchBarMorph methodsFor: 'accessing' stamp: 'NPM 5/9/2020 13:11:44'!
+!FinderSearchBarMorph methodsFor: 'accessing' stamp: 'NPM 9/May/2020, 1:11:44 pm (UTC)'!
 timeSinceLastKeyStroke
 
 	^ DateAndTime now - dateAndTimeOfLastKeyStroke! !
 
-!FinderSearchBarMorph methodsFor: 'submorphs-add/remove' stamp: 'JEC 10/Jan/2026 23:10:49'!
+!FinderSearchBarMorph methodsFor: 'submorphs-add/remove' stamp: 'JEC 10/Jan/2026, 11:10:49 pm (UTC)'!
 clearDependencyAndEvents
 
 	self unregisterKeyStrokeHandler.
 
 	^ super clearDependencyAndEvents.! !
 
-!FinderSearchBarMorph methodsFor: 'stepping' stamp: 'HAW 6/30/2020 09:31:12'!
+!FinderSearchBarMorph methodsFor: 'stepping' stamp: 'HAW 30/Jun/2020, 9:31:12 am (UTC)'!
 stepAt: millisecondSinceLast
 
 	self shouldNotifyQueryChanged
@@ -679,17 +679,17 @@ stepAt: millisecondSinceLast
 	
 	! !
 
-!FinderSearchBarMorph methodsFor: 'testing' stamp: 'NPM 5/9/2020 13:17:30'!
+!FinderSearchBarMorph methodsFor: 'testing' stamp: 'NPM 9/May/2020, 1:17:30 pm (UTC)'!
 shouldNotifyQueryChanged
 
 	^ self timeSinceLastKeyStroke >= timeToWaitBeforeNotifyingChanges! !
 
-!FinderSearchBarMorph methodsFor: 'testing' stamp: 'NPM 5/9/2020 13:21:53'!
+!FinderSearchBarMorph methodsFor: 'testing' stamp: 'NPM 9/May/2020, 1:21:53 pm (UTC)'!
 stepTime
 
 	^ timeToWaitBeforeNotifyingChanges totalMilliseconds! !
 
-!FinderSearchBarMorph class methodsFor: 'instance creation' stamp: 'Ez3 1/28/2025 22:52:49'!
+!FinderSearchBarMorph class methodsFor: 'instance creation' stamp: 'Ez3 28/Jan/2025, 10:52:49 pm (UTC)'!
 onChanged: aChangeHandler onKeyPressed: aKeyPressedHandler notifyingChangesAfter: anAmountOfTime  
 	
 	^ self
@@ -698,28 +698,28 @@ onChanged: aChangeHandler onKeyPressed: aKeyPressedHandler notifyingChangesAfter
 			handlingKeysPressedWith: aKeyPressedHandler
 			notifyingChangesAfter: anAmountOfTime! !
 
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/25/2020 14:23:26'!
+!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:23:26 pm (UTC)'!
 gainFocusFrom: aHand
 ! !
 
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/25/2020 14:15:57'!
+!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:15:57 pm (UTC)'!
 handlesKeyboard
 	^ false! !
 
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/25/2020 14:20:15'!
+!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:20:15 pm (UTC)'!
 mouseEnter: event! !
 
-!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/25/2020 14:21:34'!
+!FinderResultsListMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:21:34 pm (UTC)'!
 mouseLeave: evt! !
 
-!FinderSearchTextModelMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/25/2020 14:43:52'!
+!FinderSearchTextModelMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:43:52 pm (UTC)'!
 innerMorphClass
 	^ FinderSearchInnerTextMorph! !
 
-!FinderSearchTextModelMorph methodsFor: 'as yet unclassified' stamp: 'MM 9/25/2020 14:48:53'!
+!FinderSearchTextModelMorph methodsFor: 'as yet unclassified' stamp: 'MM 25/Sep/2020, 2:48:53 pm (UTC)'!
 mouseLeave: evt! !
 
-!FinderSearchInnerTextMorph methodsFor: 'as yet unclassified' stamp: 'HAW 6/29/2026 14:20:00'!
+!FinderSearchInnerTextMorph methodsFor: 'as yet unclassified' stamp: 'HAW 29/Jun/2026, 2:20:00 pm (UTC)'!
 keyboardFocusChange: aBoolean
 	"Notify change due to green border for keyboard focus.
 	Close the popup finder only when keyboard focus leaves it entirely; moving focus
@@ -733,96 +733,96 @@ keyboardFocusChange: aBoolean
 	(newFocus notNil and: [ newFocus == finder or: [ newFocus hasOwner: finder ] ])
 		ifFalse: [ finder delete ]! !
 
-!Catalog methodsFor: 'accessing' stamp: 'NPM 3/28/2020 02:38:49'!
+!Catalog methodsFor: 'accessing' stamp: 'NPM 28/Mar/2020, 2:38:49 am (UTC)'!
 name
 
 	self subclassResponsibility! !
 
-!Catalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:29:31'!
+!Catalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:29:31 am (UTC)'!
 processEmptySearchQuery
 	
 	^ OrderedCollection new! !
 
-!Catalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:48'!
+!Catalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:48 am (UTC)'!
 processNonEmptySearchQuery: aQuery
 
 	self subclassResponsibility! !
 
-!Catalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:48'!
+!Catalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:48 am (UTC)'!
 search: aQuery
 
 	^ aQuery
 		ifEmpty: [ self processEmptySearchQuery ]
 		ifNotEmpty: [ self processNonEmptySearchQuery: aQuery ]! !
 
-!Catalog methodsFor: 'testing' stamp: 'NPM 3/29/2020 01:40:37'!
+!Catalog methodsFor: 'testing' stamp: 'NPM 29/Mar/2020, 1:40:37 am (UTC)'!
 isNamed: aName 
 	
 	^ self name = aName! !
 
-!Catalog methodsFor: 'browsing' stamp: 'NPM 4/2/2020 02:25:34'!
+!Catalog methodsFor: 'browsing' stamp: 'NPM 2/Apr/2020, 2:25:34 am (UTC)'!
 browse: aResult
 
 	self subclassResponsibility! !
 
-!Catalog methodsFor: 'as yet unclassified' stamp: 'MM 2/6/2021 15:10:54'!
+!Catalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:10:54 pm (UTC)'!
 keyStrokeCharacter
 	"Keystroke to use in finder to switch to this catalog. If nil, no keystroke is used. Override in subclasses."
 	^ nil! !
 
-!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/22/2020 19:31:34'!
+!Catalog class methodsFor: 'known instances' stamp: 'NPM 22/Apr/2020, 7:31:34 pm (UTC)'!
 classNames
 	
 	^ ClassNamesCatalog create! !
 
-!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/4/2020 02:01:12'!
+!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/Apr/2020, 2:01:12 am (UTC)'!
 composite: children 
 	
 	^ CompositeCatalog withAll: children ! !
 
-!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/22/2020 19:31:37'!
+!Catalog class methodsFor: 'known instances' stamp: 'NPM 22/Apr/2020, 7:31:37 pm (UTC)'!
 implementedSelectors
 	
 	^ ImplementedSelectorsCatalog create! !
 
-!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/22/2020 19:31:40'!
+!Catalog class methodsFor: 'known instances' stamp: 'NPM 22/Apr/2020, 7:31:40 pm (UTC)'!
 implementors
 	
 	^ ImplementorsCatalog create! !
 
-!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/22/2020 19:31:45'!
+!Catalog class methodsFor: 'known instances' stamp: 'NPM 22/Apr/2020, 7:31:45 pm (UTC)'!
 senders
 	
 	^ SendersCatalog create! !
 
-!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/22/2020 19:31:51'!
+!Catalog class methodsFor: 'known instances' stamp: 'NPM 22/Apr/2020, 7:31:51 pm (UTC)'!
 systemCategories
 	
 	^ PackagesCatalog create! !
 
-!Catalog class methodsFor: 'known instances' stamp: 'NPM 4/22/2020 19:31:53'!
+!Catalog class methodsFor: 'known instances' stamp: 'NPM 22/Apr/2020, 7:31:53 pm (UTC)'!
 tools
 	
 	^ ToolsCatalog create! !
 
-!Catalog class methodsFor: 'instance creation' stamp: 'NPM 4/4/2020 02:01:53'!
+!Catalog class methodsFor: 'instance creation' stamp: 'NPM 4/Apr/2020, 2:01:53 am (UTC)'!
 create
 	
 	^ self new! !
 
-!ClassNamesCatalog methodsFor: 'accessing' stamp: 'NPM 3/28/2020 02:39:01'!
+!ClassNamesCatalog methodsFor: 'accessing' stamp: 'NPM 28/Mar/2020, 2:39:01 am (UTC)'!
 name
 	
 	^ 'Classes'! !
 
-!ClassNamesCatalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:48'!
+!ClassNamesCatalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:48 am (UTC)'!
 processNonEmptySearchQuery: aQuery
 
 	^ SubstringMatcher
 		valueFiltering: Smalltalk classNames
 		with: aQuery! !
 
-!ClassNamesCatalog methodsFor: 'browsing' stamp: 'Ez3 12/22/2024 01:53:37'!
+!ClassNamesCatalog methodsFor: 'browsing' stamp: 'Ez3 22/Dec/2024, 1:53:37 am (UTC)'!
 browse: aClassName 
 	
 	| class |
@@ -832,27 +832,27 @@ browse: aClassName
 		fullOnClass: class
 		selector: nil! !
 
-!ClassNamesCatalog methodsFor: 'as yet unclassified' stamp: 'MM 2/6/2021 15:11:15'!
+!ClassNamesCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:11:15 pm (UTC)'!
 keyStrokeCharacter
 	^ $c! !
 
-!CompositeCatalog methodsFor: 'accessing' stamp: 'NPM 4/1/2020 00:31:00'!
+!CompositeCatalog methodsFor: 'accessing' stamp: 'NPM 1/Apr/2020, 12:31:00 am (UTC)'!
 name
 	
 	^ 'All'! !
 
-!CompositeCatalog methodsFor: 'initialization' stamp: 'NPM 4/1/2020 00:30:46'!
+!CompositeCatalog methodsFor: 'initialization' stamp: 'NPM 1/Apr/2020, 12:30:46 am (UTC)'!
 initializeWithAll: children
 
 	catalogs := children! !
 
-!CompositeCatalog methodsFor: 'browsing' stamp: 'NPM 4/20/2020 16:31:26'!
+!CompositeCatalog methodsFor: 'browsing' stamp: 'NPM 20/Apr/2020, 4:31:26 pm (UTC)'!
 browse: aResult
 
 	aResult browse
 	! !
 
-!CompositeCatalog methodsFor: 'searching' stamp: 'NPM 4/20/2020 16:47:20'!
+!CompositeCatalog methodsFor: 'searching' stamp: 'NPM 20/Apr/2020, 4:47:20 pm (UTC)'!
 processNonEmptySearchQuery: aQuery
 	
 	^ catalogs
@@ -862,46 +862,46 @@ processNonEmptySearchQuery: aQuery
 				addAll: (self search: aQuery using: catalog);
 				yourself ]! !
 
-!CompositeCatalog methodsFor: 'searching' stamp: 'NPM 4/20/2020 16:53:30'!
+!CompositeCatalog methodsFor: 'searching' stamp: 'NPM 20/Apr/2020, 4:53:30 pm (UTC)'!
 search: aQuery using: aCatalog
 	
 	^ (aCatalog search: aQuery)
 		collect: [ :result | CompositeCatalogResult with: aCatalog from: result ]! !
 
-!CompositeCatalog class methodsFor: 'instance creation' stamp: 'NPM 4/1/2020 00:30:33'!
+!CompositeCatalog class methodsFor: 'instance creation' stamp: 'NPM 1/Apr/2020, 12:30:33 am (UTC)'!
 withAll: children 
 	
 	^ self
 		new
 		initializeWithAll: children! !
 
-!ImplementedSelectorsCatalog methodsFor: 'accessing' stamp: 'NPM 3/28/2020 02:39:13'!
+!ImplementedSelectorsCatalog methodsFor: 'accessing' stamp: 'NPM 28/Mar/2020, 2:39:13 am (UTC)'!
 name
 	
 	^ 'Selectors'! !
 
-!ImplementedSelectorsCatalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:48'!
+!ImplementedSelectorsCatalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:48 am (UTC)'!
 processNonEmptySearchQuery: aQuery
 
 	^ SubstringMatcher
 		valueFiltering: Smalltalk allImplementedMessages
 		with: aQuery! !
 
-!ImplementedSelectorsCatalog methodsFor: 'browsing' stamp: 'NPM 4/2/2020 02:25:34'!
+!ImplementedSelectorsCatalog methodsFor: 'browsing' stamp: 'NPM 2/Apr/2020, 2:25:34 am (UTC)'!
 browse: aSelector
 
 	Smalltalk browseAllImplementorsOf: aSelector! !
 
-!ImplementedSelectorsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 2/6/2021 15:24:02'!
+!ImplementedSelectorsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:24:02 pm (UTC)'!
 keyStrokeCharacter
 	^ $s! !
 
-!ImplementorsCatalog methodsFor: 'accessing' stamp: 'NPM 3/28/2020 02:47:38'!
+!ImplementorsCatalog methodsFor: 'accessing' stamp: 'NPM 28/Mar/2020, 2:47:38 am (UTC)'!
 name
 	
 	^ 'Implementors'! !
 
-!ImplementorsCatalog methodsFor: 'searching' stamp: 'NPM 5/24/2020 13:40:14'!
+!ImplementorsCatalog methodsFor: 'searching' stamp: 'NPM 24/May/2020, 1:40:14 pm (UTC)'!
 processNonEmptySearchQuery: aQuery
 
 	| implementors |
@@ -914,37 +914,37 @@ processNonEmptySearchQuery: aQuery
 		
 	^ resultsSorter value: implementors! !
 
-!ImplementorsCatalog methodsFor: 'browsing' stamp: 'NPM 4/2/2020 02:25:34'!
+!ImplementorsCatalog methodsFor: 'browsing' stamp: 'NPM 2/Apr/2020, 2:25:34 am (UTC)'!
 browse: aMethodReference 
 
 	HierarchyBrowserWindow
 		onClass: aMethodReference methodClass
 		selector: aMethodReference selector! !
 
-!ImplementorsCatalog methodsFor: 'as yet unclassified' stamp: 'NPM 5/24/2020 13:49:04'!
+!ImplementorsCatalog methodsFor: 'as yet unclassified' stamp: 'NPM 24/May/2020, 1:49:04 pm (UTC)'!
 initialize
 
 	super initialize.
 	
 	resultsSorter := ResultsSorter alphabetically, ResultsSorter bySelectorSize ! !
 
-!ImplementorsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 2/6/2021 15:11:37'!
+!ImplementorsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:11:37 pm (UTC)'!
 keyStrokeCharacter
 	^ $m! !
 
-!PackagesCatalog methodsFor: 'accessing' stamp: 'NPM 3/28/2020 03:12:11'!
+!PackagesCatalog methodsFor: 'accessing' stamp: 'NPM 28/Mar/2020, 3:12:11 am (UTC)'!
 name
 	
 	^ 'System categories'! !
 
-!PackagesCatalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:48'!
+!PackagesCatalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:48 am (UTC)'!
 processNonEmptySearchQuery: aQuery 
 	
 	^ SubstringMatcher
 		valueFiltering: SystemOrganization categories
 		with: aQuery! !
 
-!PackagesCatalog methodsFor: 'browsing' stamp: 'MM 6/16/2023 18:33:19'!
+!PackagesCatalog methodsFor: 'browsing' stamp: 'MM 16/Jun/2023, 6:33:19 pm (UTC)'!
 browse: aSystemCategoryName 
 	
 	
@@ -954,37 +954,37 @@ browse: aSystemCategoryName
 
 	BrowserWindow			open: newBrowser label: newBrowser defaultBrowserTitle! !
 
-!PackagesCatalog methodsFor: 'as yet unclassified' stamp: 'MM 2/6/2021 15:11:50'!
+!PackagesCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:11:50 pm (UTC)'!
 keyStrokeCharacter
 	^ $p! !
 
-!SendersCatalog methodsFor: 'accessing' stamp: 'NPM 3/28/2020 02:54:18'!
+!SendersCatalog methodsFor: 'accessing' stamp: 'NPM 28/Mar/2020, 2:54:18 am (UTC)'!
 name
 	
 	^ 'Senders'! !
 
-!SendersCatalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:48'!
+!SendersCatalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:48 am (UTC)'!
 processNonEmptySearchQuery: aQuery 
 	
 	^ (Smalltalk allCallsOn: aQuery asString asSymbol) asArray sort! !
 
-!SendersCatalog methodsFor: 'browsing' stamp: 'NPM 4/2/2020 02:25:34'!
+!SendersCatalog methodsFor: 'browsing' stamp: 'NPM 2/Apr/2020, 2:25:34 am (UTC)'!
 browse: aMethodReference 
 	
 	HierarchyBrowserWindow
 		onClass: aMethodReference methodClass
 		selector: aMethodReference selector! !
 
-!SendersCatalog methodsFor: 'as yet unclassified' stamp: 'MM 2/6/2021 15:12:02'!
+!SendersCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:12:02 pm (UTC)'!
 keyStrokeCharacter
 	^ $n! !
 
-!ToolsCatalog methodsFor: 'accessing' stamp: 'NPM 3/31/2020 19:09:53'!
+!ToolsCatalog methodsFor: 'accessing' stamp: 'NPM 31/Mar/2020, 7:09:53 pm (UTC)'!
 name
 	
 	^ 'Tools'! !
 
-!ToolsCatalog methodsFor: 'initialization' stamp: 'NPM 4/4/2020 02:04:59'!
+!ToolsCatalog methodsFor: 'initialization' stamp: 'NPM 4/Apr/2020, 2:04:59 am (UTC)'!
 initializeTools
 
 	self
@@ -992,7 +992,7 @@ initializeTools
 		sort: self blockForSortingItemsByLabel;
 		do: [ :menuItem | self addToolFrom: menuItem ]! !
 
-!ToolsCatalog methodsFor: 'initialization' stamp: 'NPM 4/4/2020 02:05:05'!
+!ToolsCatalog methodsFor: 'initialization' stamp: 'NPM 4/Apr/2020, 2:05:05 am (UTC)'!
 initializeWith: anImplementorsCatalog
 
 	super initialize.
@@ -1002,46 +1002,46 @@ initializeWith: anImplementorsCatalog
 	
 	self initializeTools.! !
 
-!ToolsCatalog methodsFor: 'browsing' stamp: 'NPM 4/2/2020 02:25:34'!
+!ToolsCatalog methodsFor: 'browsing' stamp: 'NPM 2/Apr/2020, 2:25:34 am (UTC)'!
 browse: aToolName
 
 	(tools at: aToolName) value! !
 
-!ToolsCatalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:08'!
+!ToolsCatalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:08 am (UTC)'!
 processEmptySearchQuery
 	
 	^ self toolNames! !
 
-!ToolsCatalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:30:48'!
+!ToolsCatalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:30:48 am (UTC)'!
 processNonEmptySearchQuery: aQuery
 
 	^ SubstringMatcher
 		valueFiltering: self toolNames
 		with: aQuery! !
 
-!ToolsCatalog methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:29:52'!
+!ToolsCatalog methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:29:52 am (UTC)'!
 toolNames
 
 	^ tools keysSortedSafely! !
 
-!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/4/2020 01:48:12'!
+!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/Apr/2020, 1:48:12 am (UTC)'!
 addToolFrom: aMenuItem 
 	
 	tools
 		at: (self labelFor: aMenuItem)
 		put: [ (aMenuItem first at: #object) perform: (aMenuItem first at: #selector) ]! !
 
-!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/4/2020 01:47:55'!
+!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/Apr/2020, 1:47:55 am (UTC)'!
 blockForSortingItemsByLabel
 	
 	^ [ :aMenuItem :anotherMenuItem | (self labelFor: aMenuItem) <= (self labelFor: anotherMenuItem) ]! !
 
-!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/4/2020 01:47:24'!
+!ToolsCatalog methodsFor: 'tools' stamp: 'NPM 4/Apr/2020, 1:47:24 am (UTC)'!
 labelFor: aMenuItem
 
 	^ aMenuItem first at: #label! !
 
-!ToolsCatalog methodsFor: 'tools' stamp: 'MM 6/16/2023 18:41:10'!
+!ToolsCatalog methodsFor: 'tools' stamp: 'MM 16/Jun/2023, 6:41:10 pm (UTC)'!
 menuItemsForOpenGroup
 
 	^ (ImplementorsCatalog new search: #worldMenuOptions)
@@ -1050,39 +1050,39 @@ menuItemsForOpenGroup
 					valueWithReceiver: implementor
 					methodClass arguments: {} ]! !
 
-!ToolsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 2/6/2021 15:12:14'!
+!ToolsCatalog methodsFor: 'as yet unclassified' stamp: 'MM 6/Feb/2021, 3:12:14 pm (UTC)'!
 keyStrokeCharacter
 	^ $t! !
 
-!ToolsCatalog class methodsFor: 'instance creation' stamp: 'NPM 4/4/2020 02:04:14'!
+!ToolsCatalog class methodsFor: 'instance creation' stamp: 'NPM 4/Apr/2020, 2:04:14 am (UTC)'!
 create
 
 	^ self
 		new
 		initializeWith: ImplementorsCatalog create! !
 
-!CompositeCatalogResult methodsFor: 'browsing' stamp: 'NPM 4/20/2020 16:31:40'!
+!CompositeCatalogResult methodsFor: 'browsing' stamp: 'NPM 20/Apr/2020, 4:31:40 pm (UTC)'!
 browse
 	
 	catalog browse: result! !
 
-!CompositeCatalogResult methodsFor: 'initialization' stamp: 'NPM 4/20/2020 16:54:28'!
+!CompositeCatalogResult methodsFor: 'initialization' stamp: 'NPM 20/Apr/2020, 4:54:28 pm (UTC)'!
 initializeWith: aResult from: aCatalog
 
 	catalog := aCatalog.
 	result := aResult.! !
 
-!CompositeCatalogResult methodsFor: 'printing' stamp: 'NPM 4/20/2020 16:24:02'!
+!CompositeCatalogResult methodsFor: 'printing' stamp: 'NPM 20/Apr/2020, 4:24:02 pm (UTC)'!
 catalogNamePrefix
 	
 	^ '[', catalog name, ']'! !
 
-!CompositeCatalogResult methodsFor: 'printing' stamp: 'NPM 4/20/2020 16:29:57'!
+!CompositeCatalogResult methodsFor: 'printing' stamp: 'NPM 20/Apr/2020, 4:29:57 pm (UTC)'!
 displayStringOrText
 
 	^ self catalogNamePrefix, ' ', result displayStringOrText! !
 
-!CompositeCatalogResult class methodsFor: 'instance creation' stamp: 'NPM 4/20/2020 16:54:28'!
+!CompositeCatalogResult class methodsFor: 'instance creation' stamp: 'NPM 20/Apr/2020, 4:54:28 pm (UTC)'!
 with: aResult from: aCatalog
 
 	^ self
@@ -1090,26 +1090,26 @@ with: aResult from: aCatalog
 		initializeWith: aCatalog
 		from: aResult! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 4/2/2020 01:20:03'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 2/Apr/2020, 1:20:03 am (UTC)'!
 catalogAfterSelectedCatalog
 
 	^ (catalogs last = selectedCatalog)
 		ifTrue: [ catalogs first ]
 		ifFalse: [ catalogs at: (catalogs indexOf: selectedCatalog) + 1 ]! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 4/2/2020 01:19:40'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 2/Apr/2020, 1:19:40 am (UTC)'!
 catalogBeforeSelectedCatalog
 
 	^ (catalogs first = selectedCatalog)
 		ifTrue: [ catalogs last ]
 		ifFalse: [ catalogs at: (catalogs indexOf: selectedCatalog) - 1 ]! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 4/2/2020 00:29:28'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 2/Apr/2020, 12:29:28 am (UTC)'!
 catalogsDo: aBlock
 	
 	catalogs do: aBlock! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 3/29/2020 13:05:43'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 29/Mar/2020, 1:05:43 pm (UTC)'!
 changeSelectedCatalog: aCatalog
 
 	self selectCatalog: aCatalog.
@@ -1117,14 +1117,14 @@ changeSelectedCatalog: aCatalog
 		
 	! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 3/29/2020 13:03:03'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 29/Mar/2020, 1:03:03 pm (UTC)'!
 isSelectedCatalog: aCatalog
 
 	^ selectedCatalog = aCatalog
 		
 	! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 4/2/2020 01:04:44'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 2/Apr/2020, 1:04:44 am (UTC)'!
 selectCatalog: aCatalog
 
 	selectedCatalog := aCatalog.
@@ -1132,22 +1132,22 @@ selectCatalog: aCatalog
 	self changed: selectedCatalogChangeEvent.
 	! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 4/2/2020 01:20:35'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 2/Apr/2020, 1:20:35 am (UTC)'!
 selectNextCatalog
 	
 	self changeSelectedCatalog: self catalogAfterSelectedCatalog! !
 
-!Finder methodsFor: 'catalogs' stamp: 'NPM 4/2/2020 01:19:50'!
+!Finder methodsFor: 'catalogs' stamp: 'NPM 2/Apr/2020, 1:19:50 am (UTC)'!
 selectPreviousCatalog
 	
 	self changeSelectedCatalog: self catalogBeforeSelectedCatalog! !
 
-!Finder methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:33:58'!
+!Finder methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:33:58 am (UTC)'!
 refreshSearchResults
 
 	self searchForResults! !
 
-!Finder methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:33:25'!
+!Finder methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:33:25 am (UTC)'!
 search: aQuery
 
 	currentQuery = aQuery
@@ -1157,7 +1157,7 @@ search: aQuery
 	self searchForResults.
 	! !
 
-!Finder methodsFor: 'searching' stamp: 'NPM 4/2/2020 02:33:29'!
+!Finder methodsFor: 'searching' stamp: 'NPM 2/Apr/2020, 2:33:29 am (UTC)'!
 searchForResults
 
 	results := selectedCatalog search: currentQuery.
@@ -1168,27 +1168,27 @@ searchForResults
 		
 	self changed: #results.! !
 
-!Finder methodsFor: 'initialization' stamp: 'NPM 3/29/2020 01:59:55'!
+!Finder methodsFor: 'initialization' stamp: 'NPM 29/Mar/2020, 1:59:55 am (UTC)'!
 initializeCatalogs: aCollectionOfCatalogs
 
 	catalogs := aCollectionOfCatalogs.
 	selectedCatalog := catalogs first.! !
 
-!Finder methodsFor: 'initialization' stamp: 'NPM 4/20/2020 17:03:35'!
+!Finder methodsFor: 'initialization' stamp: 'NPM 20/Apr/2020, 5:03:35 pm (UTC)'!
 initializeEventNames
 
 	selectedCatalogChangeEvent := #selectedCatalog.
 	browseSelectedResultEvent := #browseSelectedResult.
 	closeEvent := #close.! !
 
-!Finder methodsFor: 'initialization' stamp: 'NPM 5/24/2020 13:27:54'!
+!Finder methodsFor: 'initialization' stamp: 'NPM 24/May/2020, 1:27:54 pm (UTC)'!
 initializeResults
 	
 	currentQuery := ''.
 	results := OrderedCollection new.
 	selectedResultIndex := 0.! !
 
-!Finder methodsFor: 'initialization' stamp: 'NPM 5/24/2020 13:26:37'!
+!Finder methodsFor: 'initialization' stamp: 'NPM 24/May/2020, 1:26:37 pm (UTC)'!
 initializeWithAll: aCollectionOfCatalogs
 
 	super initialize.
@@ -1197,13 +1197,13 @@ initializeWithAll: aCollectionOfCatalogs
 	self initializeCatalogs: aCollectionOfCatalogs.	
 	self initializeEventNames.! !
 
-!Finder methodsFor: 'events-old protocol' stamp: 'NPM 4/2/2020 01:05:06'!
+!Finder methodsFor: 'events-old protocol' stamp: 'NPM 2/Apr/2020, 1:05:06 am (UTC)'!
 isSelectedCatalogChange: anEvent ifTrue: aBlock
 
 	anEvent = selectedCatalogChangeEvent
 		ifTrue: aBlock! !
 
-!Finder methodsFor: 'results' stamp: 'HAW 6/30/2020 09:32:42'!
+!Finder methodsFor: 'results' stamp: 'HAW 30/Jun/2020, 9:32:42 am (UTC)'!
 browseSelectedResult
 	
 	| selected |
@@ -1213,17 +1213,17 @@ browseSelectedResult
 	
 	self changed: browseSelectedResultEvent! !
 
-!Finder methodsFor: 'results' stamp: 'NPM 4/20/2020 17:03:53'!
+!Finder methodsFor: 'results' stamp: 'NPM 20/Apr/2020, 5:03:53 pm (UTC)'!
 close
 	
 	self changed: closeEvent! !
 
-!Finder methodsFor: 'results' stamp: 'NPM 3/28/2020 01:43:57'!
+!Finder methodsFor: 'results' stamp: 'NPM 28/Mar/2020, 1:43:57 am (UTC)'!
 results
 	
 	^ results! !
 
-!Finder methodsFor: 'results' stamp: 'NPM 4/2/2020 01:09:49'!
+!Finder methodsFor: 'results' stamp: 'NPM 2/Apr/2020, 1:09:49 am (UTC)'!
 selectNextResult
 	
 	results ifEmpty: [ ^ self ].
@@ -1232,7 +1232,7 @@ selectNextResult
 		ifTrue: [ self selectedResultIndex: 1 ]
 		ifFalse: [ self selectedResultIndex: selectedResultIndex + 1].! !
 
-!Finder methodsFor: 'results' stamp: 'NPM 4/26/2020 22:20:18'!
+!Finder methodsFor: 'results' stamp: 'NPM 26/Apr/2020, 10:20:18 pm (UTC)'!
 selectPreviousResult
 
 	results ifEmpty: [ ^ self ].
@@ -1242,18 +1242,18 @@ selectPreviousResult
 		ifFalse: [ self selectedResultIndex: selectedResultIndex - 1].
 	! !
 
-!Finder methodsFor: 'results' stamp: 'NPM 3/28/2020 01:44:05'!
+!Finder methodsFor: 'results' stamp: 'NPM 28/Mar/2020, 1:44:05 am (UTC)'!
 selectedResultIndex
 	
 	^ selectedResultIndex! !
 
-!Finder methodsFor: 'results' stamp: 'NPM 4/2/2020 01:07:20'!
+!Finder methodsFor: 'results' stamp: 'NPM 2/Apr/2020, 1:07:20 am (UTC)'!
 selectedResultIndex: anIndex 
 	
 	selectedResultIndex _ anIndex.
 	self changed: #selectedResultIndex.! !
 
-!Finder class methodsFor: 'instance creation' stamp: 'MM 9/8/2020 12:10:07'!
+!Finder class methodsFor: 'instance creation' stamp: 'MM 8/Sep/2020, 12:10:07 pm (UTC)'!
 availableCatalogs
 
 	^ OrderedCollection new
@@ -1265,7 +1265,7 @@ availableCatalogs
 		add: Catalog tools;
 		yourself! !
 
-!Finder class methodsFor: 'instance creation' stamp: 'NPM 4/22/2020 19:35:35'!
+!Finder class methodsFor: 'instance creation' stamp: 'NPM 22/Apr/2020, 7:35:35 pm (UTC)'!
 defaultCatalogs
 	
 	| catalogs |
@@ -1275,97 +1275,97 @@ defaultCatalogs
 	
 	^ catalogs! !
 
-!Finder class methodsFor: 'instance creation' stamp: 'NPM 4/22/2020 19:33:33'!
+!Finder class methodsFor: 'instance creation' stamp: 'NPM 22/Apr/2020, 7:33:33 pm (UTC)'!
 withDefaultCatalogs
 	
 	^ self
 		new
 		initializeWithAll: self defaultCatalogs! !
 
-!ResultsSorter methodsFor: 'evaluating' stamp: 'NPM 5/24/2020 14:02:25'!
+!ResultsSorter methodsFor: 'evaluating' stamp: 'NPM 24/May/2020, 2:02:25 pm (UTC)'!
 value: results
 	
 	self subclassResponsibility! !
 
-!ResultsSorter methodsFor: 'combining' stamp: 'NPM 5/24/2020 14:11:31'!
+!ResultsSorter methodsFor: 'combining' stamp: 'NPM 24/May/2020, 2:11:31 pm (UTC)'!
 , other
 	
 	^ SequentialResultsSorter with: self with: other! !
 
-!ResultsSorter class methodsFor: 'known instances' stamp: 'NPM 5/24/2020 13:40:30'!
+!ResultsSorter class methodsFor: 'known instances' stamp: 'NPM 24/May/2020, 1:40:30 pm (UTC)'!
 alphabetically
 	
 	^ AlphabeticalResultsSorter new! !
 
-!ResultsSorter class methodsFor: 'known instances' stamp: 'NPM 5/24/2020 14:09:38'!
+!ResultsSorter class methodsFor: 'known instances' stamp: 'NPM 24/May/2020, 2:09:38 pm (UTC)'!
 bySelectorSize
 	
 	^ SelectorSizeResultsSorter new! !
 
-!ResultsSorter class methodsFor: 'known instances' stamp: 'NPM 5/24/2020 14:09:28'!
+!ResultsSorter class methodsFor: 'known instances' stamp: 'NPM 24/May/2020, 2:09:28 pm (UTC)'!
 bySize
 	
 	^ SizeResultsSorter new! !
 
-!AlphabeticalResultsSorter methodsFor: 'evaluating' stamp: 'NPM 5/24/2020 13:46:23'!
+!AlphabeticalResultsSorter methodsFor: 'evaluating' stamp: 'NPM 24/May/2020, 1:46:23 pm (UTC)'!
 value: results
 
 	^ results sort: [ :result :otherResult | result <= otherResult ]! !
 
-!SelectorSizeResultsSorter methodsFor: 'evaluating' stamp: 'NPM 5/24/2020 14:09:59'!
+!SelectorSizeResultsSorter methodsFor: 'evaluating' stamp: 'NPM 24/May/2020, 2:09:59 pm (UTC)'!
 value: results
 
 	^ results sort: [ :result :otherResult | result selector size <= otherResult selector size ]! !
 
-!SequentialResultsSorter methodsFor: 'initialization' stamp: 'NPM 5/24/2020 14:03:38'!
+!SequentialResultsSorter methodsFor: 'initialization' stamp: 'NPM 24/May/2020, 2:03:38 pm (UTC)'!
 initializeWithAll: aCollectionOfResultsSorters 
 	
 	resultsSorters := aCollectionOfResultsSorters.! !
 
-!SequentialResultsSorter methodsFor: 'evaluating' stamp: 'NPM 5/24/2020 14:03:21'!
+!SequentialResultsSorter methodsFor: 'evaluating' stamp: 'NPM 24/May/2020, 2:03:21 pm (UTC)'!
 value: results
 	
 	^ resultsSorters
 		inject: results
 		into: [ :partiallySortedResults :resultsSorter | resultsSorter value: partiallySortedResults ]! !
 
-!SequentialResultsSorter class methodsFor: 'instance creation' stamp: 'NPM 5/24/2020 13:43:10'!
+!SequentialResultsSorter class methodsFor: 'instance creation' stamp: 'NPM 24/May/2020, 1:43:10 pm (UTC)'!
 with: firstResultsSorter with: secondResultsSorter 
 	
 	^ self
 		new
 		initializeWithAll: (Array with: firstResultsSorter with: secondResultsSorter)! !
 
-!SizeResultsSorter methodsFor: 'evaluating' stamp: 'NPM 5/24/2020 14:08:43'!
+!SizeResultsSorter methodsFor: 'evaluating' stamp: 'NPM 24/May/2020, 2:08:43 pm (UTC)'!
 value: results
 
 	^ results sort: [ :result :otherResult | result size <= otherResult size ]! !
 
-!SubstringMatcher methodsFor: 'filtering' stamp: 'NPM 4/2/2020 01:25:02'!
+!SubstringMatcher methodsFor: 'filtering' stamp: 'NPM 2/Apr/2020, 1:25:02 am (UTC)'!
 filterCollection
 
 	^ collection select: [ :item | item includesSubstring: substring caseSensitive: false ]! !
 
-!SubstringMatcher methodsFor: 'evaluating' stamp: 'NPM 5/24/2020 13:59:04'!
+!SubstringMatcher methodsFor: 'evaluating' stamp: 'NPM 24/May/2020, 1:59:04 pm (UTC)'!
 value
 
 	^ resultsSorter value: (self filterCollection asOrderedCollection)! !
 
-!SubstringMatcher methodsFor: 'initialization' stamp: 'NPM 5/24/2020 13:57:53'!
+!SubstringMatcher methodsFor: 'initialization' stamp: 'NPM 24/May/2020, 1:57:53 pm (UTC)'!
 initializeFiltering: aCollection with: aSubstring 
 	
 	collection := aCollection.
 	substring := aSubstring.
 	resultsSorter := ResultsSorter alphabetically, ResultsSorter bySize.! !
 
-!SubstringMatcher class methodsFor: 'evaluating' stamp: 'NPM 4/2/2020 01:25:22'!
+!SubstringMatcher class methodsFor: 'evaluating' stamp: 'NPM 2/Apr/2020, 1:25:22 am (UTC)'!
 valueFiltering: aCollection with: aSubstring 
 	
 	^ (self forFiltering: aCollection with: aSubstring)
 		value
 		! !
 
-!SubstringMatcher class methodsFor: 'instance creation' stamp: 'NPM 4/2/2020 01:25:18'!
+!SubstringMatcher class methodsFor: 'instance creation' stamp: 'NPM 2/Apr/2020, 1:25:18 am (UTC)'!
 forFiltering: aCollection with: aSubstring 
 	
 	^ self
@@ -1373,38 +1373,38 @@ forFiltering: aCollection with: aSubstring
 		initializeFiltering: aCollection
 		with: aSubstring ! !
 
-!CatalogButton methodsFor: 'evaluating' stamp: 'NPM 3/29/2020 13:13:43'!
+!CatalogButton methodsFor: 'evaluating' stamp: 'NPM 29/Mar/2020, 1:13:43 pm (UTC)'!
 value
 	
 	model changeSelectedCatalog: catalog! !
 
-!CatalogButton methodsFor: 'events-old protocol' stamp: 'NPM 4/2/2020 00:45:07'!
+!CatalogButton methodsFor: 'events-old protocol' stamp: 'NPM 2/Apr/2020, 12:45:07 am (UTC)'!
 handleSelectedCatalogChange: anEvent
 
 	^ model
 		isSelectedCatalogChange: anEvent
 		ifTrue: [ self changed: #isSelected ]! !
 
-!CatalogButton methodsFor: 'events-old protocol' stamp: 'NPM 4/2/2020 00:45:01'!
+!CatalogButton methodsFor: 'events-old protocol' stamp: 'NPM 2/Apr/2020, 12:45:01 am (UTC)'!
 update: anEvent
 
 	super update: anEvent.
 	
 	self handleSelectedCatalogChange: anEvent! !
 
-!CatalogButton methodsFor: 'initialization' stamp: 'NPM 4/2/2020 00:48:35'!
+!CatalogButton methodsFor: 'initialization' stamp: 'NPM 2/Apr/2020, 12:48:35 am (UTC)'!
 initializeFor: aCatalog model: aFinder 
 	
 	catalog := aCatalog .
 	model := aFinder.
 	model addDependent: self.! !
 
-!CatalogButton methodsFor: 'testing' stamp: 'NPM 3/29/2020 13:02:57'!
+!CatalogButton methodsFor: 'testing' stamp: 'NPM 29/Mar/2020, 1:02:57 pm (UTC)'!
 isSelected
 
 	^ model isSelectedCatalog: catalog! !
 
-!CatalogButton class methodsFor: 'instance creation' stamp: 'NPM 4/2/2020 00:48:35'!
+!CatalogButton class methodsFor: 'instance creation' stamp: 'NPM 2/Apr/2020, 12:48:35 am (UTC)'!
 for: aCatalog model: aFinder 
 	
 	^ self
@@ -1412,18 +1412,18 @@ for: aCatalog model: aFinder
 		initializeFor: aCatalog
 		model: aFinder ! !
 
-!SearchBoxEditor methodsFor: 'event handling' stamp: 'MM 2/6/2021 13:24:06'!
+!SearchBoxEditor methodsFor: 'event handling' stamp: 'MM 6/Feb/2021, 1:24:06 pm (UTC)'!
 forwardToEditor: aKeyboardEvent
 
 	textEditor processKeystrokeEvent: aKeyboardEvent! !
 
-!SearchBoxEditor methodsFor: 'event handling' stamp: 'MM 2/6/2021 13:23:37'!
+!SearchBoxEditor methodsFor: 'event handling' stamp: 'MM 6/Feb/2021, 1:23:37 pm (UTC)'!
 handleKeyStroke: aKeyboardEvent
 	
 	^ keyStrokeHandler value: aKeyboardEvent
 ! !
 
-!SearchBoxEditor methodsFor: 'event handling' stamp: 'MM 2/6/2021 13:23:13'!
+!SearchBoxEditor methodsFor: 'event handling' stamp: 'MM 6/Feb/2021, 1:23:13 pm (UTC)'!
 processKeystrokeEvent: aKeyboardEvent
 	
 	(self handleKeyStroke: aKeyboardEvent)
@@ -1431,18 +1431,18 @@ processKeystrokeEvent: aKeyboardEvent
 	
 	self forwardToEditor: aKeyboardEvent! !
 
-!SearchBoxEditor methodsFor: 'initialization' stamp: 'NPM 5/3/2020 20:53:48'!
+!SearchBoxEditor methodsFor: 'initialization' stamp: 'NPM 3/May/2020, 8:53:48 pm (UTC)'!
 initializeFor: aTextEditor handlingKeyStrokesWith: aKeyStrokeHandler 
 
 	textEditor := aTextEditor.
 	keyStrokeHandler := aKeyStrokeHandler.! !
 
-!SearchBoxEditor methodsFor: 'error handling' stamp: 'NPM 4/2/2020 00:39:43'!
+!SearchBoxEditor methodsFor: 'error handling' stamp: 'NPM 2/Apr/2020, 12:39:43 am (UTC)'!
 doesNotUnderstand: aMessage
 
 	^ aMessage sendTo: textEditor! !
 
-!SearchBoxEditor class methodsFor: 'installing' stamp: 'MM 11/9/2021 14:27:03'!
+!SearchBoxEditor class methodsFor: 'installing' stamp: 'MM 9/Nov/2021, 2:27:03 pm (UTC)'!
 installOn: aTextModelMorph handlingKeyStrokesWith: aKeyStrokeHandler  
 	
 	| newEditor textMorph |
@@ -1457,7 +1457,7 @@ installOn: aTextModelMorph handlingKeyStrokesWith: aKeyStrokeHandler
 		put: newEditor.
 	! !
 
-!SearchBoxEditor class methodsFor: 'instance creation' stamp: 'NPM 5/3/2020 20:55:32'!
+!SearchBoxEditor class methodsFor: 'instance creation' stamp: 'NPM 3/May/2020, 8:55:32 pm (UTC)'!
 forEditor: aTextEditor handlingKeyStrokesWith: aKeyStrokeHandler  
 	
 	^ self
